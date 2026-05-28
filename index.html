@@ -72,7 +72,7 @@ body {
 
 /* ============ COVER ============ */
 .cover {
-  padding: 200px 0 140px;
+  padding: 160px 0 100px;
   border-bottom: 1px solid var(--ink);
 }
 .cover .eyebrow {
@@ -81,36 +81,22 @@ body {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 48px;
-}
-.cover h1 {
-  font-family: var(--f-display);
-  font-weight: 500;
-  font-size: clamp(56px, 7vw, 96px);
-  line-height: 1;
-  letter-spacing: -0.025em;
   margin-bottom: 56px;
-  max-width: 1000px;
-}
-.cover h1 em {
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--accent);
 }
 .cover .lede {
   font-family: var(--f-serif);
   font-weight: 400;
   font-style: italic;
-  font-size: 22px;
-  line-height: 1.4;
-  color: var(--ink-2);
-  max-width: 720px;
-  margin-bottom: 64px;
+  font-size: 26px;
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 820px;
+  margin-bottom: 80px;
+  letter-spacing: -0.005em;
 }
 .cover .meta {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--ink);
   padding-top: 24px;
   gap: 0;
@@ -671,8 +657,7 @@ footer {
 
 <!-- ============ COVER ============ -->
 <section class="cover">
-  <div class="eyebrow">Discovery / 01 of 04</div>
-  <h1>The brand <em>thinks</em> well.<br>The handoffs <em>thin</em> the signal.</h1>
+  <div class="eyebrow">Discovery readout</div>
   <p class="lede">A readout of the brand and marketing function as it operates today — drawn strictly from what was said in the discovery workshop. Then where the system bends, where intervention is realistic for a craft-led brand, and how the same process flows after.</p>
   <dl class="meta">
     <div>
@@ -682,10 +667,6 @@ footer {
     <div>
       <dt>Source</dt>
       <dd>Discovery workshop transcript</dd>
-    </div>
-    <div>
-      <dt>Audience</dt>
-      <dd>Internal — outcome team</dd>
     </div>
     <div>
       <dt>Format</dt>
@@ -749,7 +730,7 @@ footer {
       <span class="feedback">Feedback loop</span>
     </div>
 
-    <svg class="map" viewBox="0 0 1080 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="As-is process map of the brand and marketing function">
+    <svg class="map" viewBox="0 0 1100 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="As-is process map of the brand and marketing function">
       <defs>
         <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M0 0L9 5L0 10" fill="none" stroke="#0A0A0A" stroke-width="1.2"/>
@@ -759,140 +740,138 @@ footer {
         </marker>
       </defs>
 
-      <!-- BAND LABELS (left column) -->
-      <text x="20" y="80" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">UPSTREAM</text>
-      <text x="20" y="92" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">CREATIVE</text>
-
-      <text x="20" y="240" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">BRIEF &amp;</text>
-      <text x="20" y="252" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">CONCEPT</text>
-
-      <text x="20" y="400" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">PRODUCTION</text>
-
-      <text x="20" y="560" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">DISTRIBUTION</text>
-
-      <!-- HORIZONTAL BAND DIVIDERS -->
-      <line x1="120" y1="160" x2="1060" y2="160" stroke="#E5E5E5" stroke-width="1"/>
-      <line x1="120" y1="320" x2="1060" y2="320" stroke="#E5E5E5" stroke-width="1"/>
-      <line x1="120" y1="480" x2="1060" y2="480" stroke="#E5E5E5" stroke-width="1"/>
-
-      <!-- UPSTREAM (Band 1) -->
-      <rect x="140" y="40" width="200" height="90" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="240" y="72" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Yearly inspiration</text>
-      <text x="240" y="92" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Creative directors</text>
-      <text x="240" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#1E6FFF">SIGN-OFF · CD &amp; CO-FOUNDER</text>
-
-      <rect x="400" y="40" width="200" height="90" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="500" y="72" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Collection design</text>
-      <text x="500" y="92" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Design team</text>
-      <text x="500" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">OUTPUT · LOOKBOOK</text>
-
-      <rect x="660" y="40" width="200" height="90" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="760" y="72" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Merch finalisation</text>
-      <text x="760" y="92" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Merch team</text>
-      <text x="760" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">OUTPUT · SEASON PLAN</text>
-
-      <!-- Arrows down to band 2 -->
-      <line x1="500" y1="135" x2="500" y2="190" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
-      <line x1="280" y1="135" x2="460" y2="190" stroke="#0A0A0A" stroke-width="1"/>
-      <line x1="720" y1="135" x2="540" y2="190" stroke="#0A0A0A" stroke-width="1"/>
-
-      <!-- BRIEF & CONCEPT (Band 2) -->
-      <rect x="400" y="195" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
-      <text x="500" y="225" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Marketing brief</text>
-      <text x="500" y="245" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Brand &amp; marketing</text>
-      <text x="500" y="263" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">AUDIENCE · OBJECTIVES</text>
-      <text x="500" y="278" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">PILLARS · CHANNEL MIX</text>
-
-      <line x1="600" y1="245" x2="660" y2="245" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
-
-      <rect x="660" y="195" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="760" y="225" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Creative concept</text>
-      <text x="760" y="245" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Creative head &amp; VD head</text>
-      <text x="760" y="263" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">SHOOT DIRECTION</text>
-      <text x="760" y="278" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">VIDEO OR STILLS</text>
-
-      <line x1="760" y1="300" x2="760" y2="350" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
-
-      <!-- PRODUCTION (Band 3) -->
-      <rect x="660" y="355" width="200" height="90" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="760" y="385" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Photoshoot</text>
-      <text x="760" y="405" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Production head + external</text>
-      <text x="760" y="423" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">PHOTOG · STYLIST · MODELS</text>
-
-      <line x1="660" y1="400" x2="600" y2="400" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
-
-      <rect x="400" y="355" width="200" height="90" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="500" y="385" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Post-production</text>
-      <text x="500" y="405" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">VD team</text>
-      <text x="500" y="423" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">TREATMENT · SIGN-OFF</text>
-
-      <line x1="400" y1="400" x2="340" y2="400" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
-
-      <rect x="140" y="355" width="200" height="90" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="240" y="385" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Channel packaging</text>
-      <text x="240" y="405" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">VD team + content writing</text>
-      <text x="240" y="423" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">PER-CHANNEL TREATMENT</text>
-
-      <line x1="240" y1="450" x2="240" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
-
-      <!-- DISTRIBUTION (Band 4) - all dark cards -->
-      <rect x="140" y="515" width="180" height="80" fill="#0A0A0A"/>
-      <text x="230" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Newsletter</text>
-      <text x="230" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">CRM lead</text>
-      <text x="230" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">MOENGAGE</text>
-
-      <rect x="340" y="515" width="180" height="80" fill="#0A0A0A"/>
-      <text x="430" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">WhatsApp</text>
-      <text x="430" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">CRM lead</text>
-      <text x="430" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">GOQUICK</text>
-
-      <rect x="540" y="515" width="180" height="80" fill="#0A0A0A"/>
-      <text x="630" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Web</text>
-      <text x="630" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Web lead</text>
-      <text x="630" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">SHOPIFY · MAKER</text>
-
-      <rect x="740" y="515" width="180" height="80" fill="#0A0A0A"/>
-      <text x="830" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Paid ads</text>
-      <text x="830" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Ads lead</text>
-      <text x="830" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">META · PINTEREST</text>
-
-      <rect x="940" y="515" width="120" height="80" fill="#0A0A0A"/>
-      <text x="1000" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Social</text>
-      <text x="1000" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Brand team</text>
-      <text x="1000" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">IG · YT · PIN</text>
-
-      <!-- Distribution arrows from packaging -->
-      <line x1="240" y1="450" x2="240" y2="510" stroke="#0A0A0A" stroke-width="1"/>
-      <line x1="240" y1="485" x2="430" y2="485" stroke="#0A0A0A" stroke-width="1"/>
-      <line x1="430" y1="485" x2="430" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
-      <line x1="240" y1="485" x2="630" y2="485" stroke="#0A0A0A" stroke-width="1"/>
-      <line x1="630" y1="485" x2="630" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
-      <line x1="240" y1="485" x2="830" y2="485" stroke="#0A0A0A" stroke-width="1"/>
-      <line x1="830" y1="485" x2="830" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
-      <line x1="240" y1="485" x2="1000" y2="485" stroke="#0A0A0A" stroke-width="1"/>
-      <line x1="1000" y1="485" x2="1000" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
-
-      <!-- FEEDBACK LOOP (right column) -->
-      <rect x="940" y="195" width="120" height="100" fill="#E8F0FF" stroke="#1E6FFF" stroke-width="1"/>
-      <text x="1000" y="225" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#0A0A0A">Feedback</text>
-      <text x="1000" y="245" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#5C6066">Customer care</text>
-      <text x="1000" y="263" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">FAIRING · WHATSAPP</text>
-      <text x="1000" y="278" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">GOOGLE SHEET</text>
-
-      <line x1="1000" y1="515" x2="1000" y2="300" stroke="#1E6FFF" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#ara)"/>
-
-      <text x="1010" y="420" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">FEEDBACK</text>
-      <text x="1010" y="432" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">CYCLE</text>
-
-      <!-- BACK LOOP from feedback to brief (dashed) -->
-      <path d="M 940 245 L 600 245" stroke="#1E6FFF" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
-      <text x="770" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">MANUAL ROUTING TODAY</text>
-
       <!-- Outer frame -->
-      <rect x="120" y="20" width="940" height="660" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+      <rect x="120" y="20" width="960" height="700" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+
+      <!-- BAND LABELS (left column) -->
+      <text x="20" y="85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">UPSTREAM</text>
+      <text x="20" y="97" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">CREATIVE</text>
+
+      <text x="20" y="245" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">BRIEF &amp;</text>
+      <text x="20" y="257" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">CONCEPT</text>
+
+      <text x="20" y="420" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">PRODUCTION</text>
+
+      <text x="20" y="585" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">DISTRIBUTION</text>
+
+      <!-- HORIZONTAL BAND DIVIDERS - stop short of feedback column -->
+      <line x1="120" y1="170" x2="920" y2="170" stroke="#E5E5E5" stroke-width="1"/>
+      <line x1="120" y1="340" x2="920" y2="340" stroke="#E5E5E5" stroke-width="1"/>
+      <line x1="120" y1="510" x2="1080" y2="510" stroke="#E5E5E5" stroke-width="1"/>
+
+      <!-- UPSTREAM (Band 1) — y 40 to 140 -->
+      <rect x="140" y="40" width="200" height="100" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="240" y="76" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Yearly inspiration</text>
+      <text x="240" y="96" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Creative directors</text>
+      <text x="240" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">SIGN-OFF · CD &amp; CO-FOUNDER</text>
+
+      <rect x="400" y="40" width="200" height="100" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="500" y="76" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Collection design</text>
+      <text x="500" y="96" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Design team</text>
+      <text x="500" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">OUTPUT · LOOKBOOK</text>
+
+      <rect x="660" y="40" width="200" height="100" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="760" y="76" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Merch finalisation</text>
+      <text x="760" y="96" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Merch team</text>
+      <text x="760" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">OUTPUT · SEASON PLAN</text>
+
+      <!-- Arrows down to marketing brief (band 2) -->
+      <line x1="240" y1="140" x2="240" y2="185" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="240" y1="185" x2="500" y2="185" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="760" y1="140" x2="760" y2="185" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="760" y1="185" x2="500" y2="185" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="500" y1="140" x2="500" y2="205" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+
+      <!-- BRIEF & CONCEPT (Band 2) — y 210 to 320 -->
+      <rect x="400" y="210" width="200" height="110" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+      <text x="500" y="240" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Marketing brief</text>
+      <text x="500" y="260" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Brand &amp; marketing</text>
+      <text x="500" y="285" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">AUDIENCE · OBJECTIVES</text>
+      <text x="500" y="300" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">PILLARS · CHANNEL MIX</text>
+
+      <line x1="600" y1="265" x2="660" y2="265" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+
+      <rect x="660" y="210" width="200" height="110" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="760" y="240" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Creative concept</text>
+      <text x="760" y="260" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Creative head &amp; VD head</text>
+      <text x="760" y="285" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">SHOOT DIRECTION</text>
+      <text x="760" y="300" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">VIDEO OR STILLS</text>
+
+      <line x1="760" y1="320" x2="760" y2="375" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+
+      <!-- PRODUCTION (Band 3) — y 380 to 480 -->
+      <rect x="660" y="380" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="760" y="416" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Photoshoot</text>
+      <text x="760" y="436" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Production head + external</text>
+      <text x="760" y="460" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">PHOTOG · STYLIST · MODELS</text>
+
+      <line x1="660" y1="430" x2="600" y2="430" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+
+      <rect x="400" y="380" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="500" y="416" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Post-production</text>
+      <text x="500" y="436" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">VD team</text>
+      <text x="500" y="460" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">TREATMENT · SIGN-OFF</text>
+
+      <line x1="400" y1="430" x2="340" y2="430" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+
+      <rect x="140" y="380" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="240" y="416" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Channel packaging</text>
+      <text x="240" y="436" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">VD team + content writing</text>
+      <text x="240" y="460" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">PER-CHANNEL TREATMENT</text>
+
+      <!-- Distribution branch arrows -->
+      <line x1="240" y1="480" x2="240" y2="540" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+      <line x1="240" y1="498" x2="430" y2="498" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="430" y1="498" x2="430" y2="540" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+      <line x1="240" y1="498" x2="630" y2="498" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="630" y1="498" x2="630" y2="540" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+      <line x1="240" y1="498" x2="830" y2="498" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="830" y1="498" x2="830" y2="540" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+      <line x1="240" y1="498" x2="990" y2="498" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="990" y1="498" x2="990" y2="540" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+
+      <!-- DISTRIBUTION (Band 4) — y 545 to 625 -->
+      <rect x="140" y="545" width="180" height="80" fill="#0A0A0A"/>
+      <text x="230" y="575" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Newsletter</text>
+      <text x="230" y="593" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">CRM lead</text>
+      <text x="230" y="610" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">MOENGAGE</text>
+
+      <rect x="340" y="545" width="180" height="80" fill="#0A0A0A"/>
+      <text x="430" y="575" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">WhatsApp</text>
+      <text x="430" y="593" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">CRM lead</text>
+      <text x="430" y="610" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">GOQUICK</text>
+
+      <rect x="540" y="545" width="180" height="80" fill="#0A0A0A"/>
+      <text x="630" y="575" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Web</text>
+      <text x="630" y="593" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Web lead</text>
+      <text x="630" y="610" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">SHOPIFY · MAKER</text>
+
+      <rect x="740" y="545" width="180" height="80" fill="#0A0A0A"/>
+      <text x="830" y="575" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Paid ads</text>
+      <text x="830" y="593" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Ads lead</text>
+      <text x="830" y="610" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">META · PINTEREST</text>
+
+      <rect x="940" y="545" width="120" height="80" fill="#0A0A0A"/>
+      <text x="1000" y="575" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Social</text>
+      <text x="1000" y="593" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Brand team</text>
+      <text x="1000" y="610" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">IG · YT · PIN</text>
+
+      <!-- FEEDBACK box (right column, sits across bands but with its own light tint) -->
+      <rect x="940" y="380" width="120" height="100" fill="#E8F0FF" stroke="#1E6FFF" stroke-width="1"/>
+      <text x="1000" y="412" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#0A0A0A">Feedback</text>
+      <text x="1000" y="430" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#5C6066">Customer care</text>
+      <text x="1000" y="452" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">FAIRING · WHATSAPP</text>
+      <text x="1000" y="465" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">GOOGLE SHEET</text>
+
+      <!-- Feedback gets data from distribution channels (dashed up) -->
+      <line x1="1000" y1="545" x2="1000" y2="485" stroke="#1E6FFF" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#ara)"/>
+
+      <!-- BACK LOOP from feedback to brief (dashed) - routes through corridor between brief and production bands to avoid all card overlap -->
+      <path d="M 940 380 L 940 355 L 500 355 L 500 320" stroke="#1E6FFF" stroke-width="1" fill="none" stroke-dasharray="4 4" marker-end="url(#ara)"/>
+      <text x="720" y="350" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">MANUAL ROUTING TODAY</text>
 
       <!-- Caption -->
-      <text x="120" y="700" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">FIG · 01 — AS-IS PROCESS MAP, ROLE VIEW</text>
+      <text x="120" y="745" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">FIG · 01 — AS-IS PROCESS MAP, ROLE VIEW</text>
     </svg>
   </div>
 
@@ -1111,7 +1090,7 @@ footer {
         <h4>The homepage does not yet carry the brand anchors</h4>
         <p>The intended brand impression — design-led, contemporary Indian, mindful — was articulated clearly in the workshop. The CEO openly questioned whether the homepage today communicates this. A homepage rethink is already an informal topic of conversation inside the team.</p>
         <div class="quote">I have been having a discussion on redoing the homepage because I do not think the messaging comes across.</div>
-        <div class="attribution">CEO &amp; co-founder</div>
+        <div class="attribution">CEO &amp; co-founder · addressed in G·07</div>
       </div>
     </div>
 
@@ -1256,6 +1235,27 @@ footer {
       </div>
     </div>
 
+    <div class="gap">
+      <div class="gap-id">G · 07</div>
+      <div>
+        <h4>The homepage does not carry the brand anchors</h4>
+        <div class="gap-current">
+          <strong>Current</strong>
+          The intended brand impression — design-led, contemporary Indian, mindful — is articulated clearly inside the team but is not visible on the homepage today. The CEO has questioned this and a rethink is already an informal topic of conversation. 85% of traffic is mobile, and most users land on PLP or PDP, not the homepage itself.
+        </div>
+      </div>
+      <div>
+        <div class="gap-proposed">
+          <strong>Proposed</strong>
+          Two-step approach. First, build the brand doctrine — a precise written record of what design-led, contemporary, Indian, mindful actually means in copy, in imagery, in tonality, in negative space. Then redesign the homepage and the first-fold of PLP and PDP against that doctrine, with the same customer-state logic from G·06 — what a first-time visitor sees on the homepage is brand-led; what a returning visitor sees is product-led with brand woven through.
+        </div>
+        <div class="gap-note">
+          <strong>Does not touch</strong>
+          The brand identity itself. The doctrine writes down what already exists in the founders' and creative director's heads; it does not invent a new brand. The redesign serves the existing brand, not a system's interpretation of it.
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -1270,7 +1270,7 @@ footer {
   </div>
 
   <div class="futurewrap">
-    <svg class="future" viewBox="0 0 1080 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Future-state process map">
+    <svg class="future" viewBox="0 0 1100 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Future-state process map">
       <defs>
         <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M0 0L9 5L0 10" fill="none" stroke="#0A0A0A" stroke-width="1.2"/>
@@ -1283,155 +1283,146 @@ footer {
         </marker>
       </defs>
 
-      <!-- BAND LABELS -->
-      <text x="20" y="80" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">UPSTREAM</text>
-      <text x="20" y="92" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">CREATIVE</text>
-
-      <text x="20" y="240" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">BRIEF &amp;</text>
-      <text x="20" y="252" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">CONCEPT</text>
-
-      <text x="20" y="400" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">PRODUCTION</text>
-
-      <text x="20" y="560" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">DISTRIBUTION</text>
-
-      <!-- Dividers -->
-      <line x1="120" y1="160" x2="1060" y2="160" stroke="#E5E5E5" stroke-width="1"/>
-      <line x1="120" y1="320" x2="1060" y2="320" stroke="#E5E5E5" stroke-width="1"/>
-      <line x1="120" y1="480" x2="1060" y2="480" stroke="#E5E5E5" stroke-width="1"/>
-
-      <!-- BAND 1 -->
-      <rect x="140" y="40" width="200" height="90" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="240" y="72" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Yearly inspiration</text>
-      <text x="240" y="92" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Creative directors</text>
-      <text x="240" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">UNCHANGED</text>
-
-      <rect x="400" y="40" width="200" height="90" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="500" y="72" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Collection design</text>
-      <text x="500" y="92" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Design team</text>
-      <text x="500" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">UNCHANGED</text>
-
-      <rect x="660" y="40" width="200" height="90" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="760" y="72" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Merch finalisation</text>
-      <text x="760" y="92" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Merch team</text>
-      <text x="760" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">UNCHANGED</text>
-
-      <line x1="500" y1="135" x2="500" y2="190" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
-      <line x1="280" y1="135" x2="460" y2="190" stroke="#0A0A0A" stroke-width="1"/>
-      <line x1="720" y1="135" x2="540" y2="190" stroke="#0A0A0A" stroke-width="1"/>
-
-      <!-- BAND 2 - BRIEF (now with doctrine check) -->
-      <rect x="400" y="195" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
-      <text x="500" y="225" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Marketing brief</text>
-      <text x="500" y="245" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Brand &amp; marketing</text>
-      <text x="500" y="263" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">+ INSIGHT FROM</text>
-      <text x="500" y="278" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#1E6FFF">FEEDBACK LAYER</text>
-
-      <!-- Channel-brief drafting (NEW) -->
-      <rect x="660" y="195" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="760" y="225" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Creative concept</text>
-      <text x="760" y="245" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Creative head &amp; VD head</text>
-      <text x="760" y="263" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#1E6FFF">+ CHANNEL-BRIEF</text>
-      <text x="760" y="278" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#1E6FFF">DRAFTING SUPPORT</text>
-
-      <line x1="600" y1="245" x2="660" y2="245" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
-      <line x1="760" y1="300" x2="760" y2="350" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
-
-      <!-- BAND 3 - PRODUCTION (photography unchanged, post-prod gets doctrine check) -->
-      <rect x="660" y="355" width="200" height="90" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="760" y="385" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Photoshoot</text>
-      <text x="760" y="405" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Production head + external</text>
-      <text x="760" y="423" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#0A7C53">UNCHANGED — CRAFT WORK</text>
-
-      <line x1="660" y1="400" x2="600" y2="400" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
-
-      <rect x="400" y="355" width="200" height="90" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="500" y="385" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Post-production</text>
-      <text x="500" y="405" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">VD team</text>
-      <text x="500" y="423" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#0A7C53">UNCHANGED — HUMAN SIGN-OFF</text>
-
-      <line x1="400" y1="400" x2="340" y2="400" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
-
-      <rect x="140" y="355" width="200" height="90" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
-      <text x="240" y="385" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Channel packaging</text>
-      <text x="240" y="405" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">VD + content writing</text>
-      <text x="240" y="423" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#1E6FFF">+ DRIFT CHECK</text>
-
-      <line x1="240" y1="450" x2="240" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
-
-      <!-- BAND 4 - DISTRIBUTION with routing layer -->
-      <rect x="140" y="515" width="180" height="80" fill="#0A0A0A"/>
-      <text x="230" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Newsletter</text>
-      <text x="230" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">CRM lead</text>
-      <text x="230" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ ROUTING LAYER</text>
-
-      <rect x="340" y="515" width="180" height="80" fill="#0A0A0A"/>
-      <text x="430" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">WhatsApp</text>
-      <text x="430" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">CRM lead</text>
-      <text x="430" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ ROUTING LAYER</text>
-
-      <rect x="540" y="515" width="180" height="80" fill="#0A0A0A"/>
-      <text x="630" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Web</text>
-      <text x="630" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Web lead</text>
-      <text x="630" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ STATE-AWARE ROUTING</text>
-
-      <rect x="740" y="515" width="180" height="80" fill="#0A0A0A"/>
-      <text x="830" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Paid ads</text>
-      <text x="830" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Ads lead</text>
-      <text x="830" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ COPY VARIATION</text>
-
-      <rect x="940" y="515" width="120" height="80" fill="#0A0A0A"/>
-      <text x="1000" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Social</text>
-      <text x="1000" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Brand team</text>
-      <text x="1000" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">UNCHANGED</text>
-
-      <line x1="240" y1="485" x2="430" y2="485" stroke="#0A0A0A" stroke-width="1"/>
-      <line x1="430" y1="485" x2="430" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
-      <line x1="240" y1="485" x2="630" y2="485" stroke="#0A0A0A" stroke-width="1"/>
-      <line x1="630" y1="485" x2="630" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
-      <line x1="240" y1="485" x2="830" y2="485" stroke="#0A0A0A" stroke-width="1"/>
-      <line x1="830" y1="485" x2="830" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
-      <line x1="240" y1="485" x2="1000" y2="485" stroke="#0A0A0A" stroke-width="1"/>
-      <line x1="1000" y1="485" x2="1000" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
-
-      <!-- INTEGRATED INTELLIGENCE LAYER (right column, replaces feedback in old map) -->
-      <rect x="940" y="195" width="120" height="240" fill="#E8F0FF" stroke="#1E6FFF" stroke-width="1.5"/>
-      <text x="1000" y="225" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#0A0A0A">Intelligence</text>
-      <text x="1000" y="240" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#0A0A0A">layer</text>
-      <line x1="960" y1="255" x2="1040" y2="255" stroke="#1E6FFF" stroke-width="1"/>
-      <text x="1000" y="280" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">FEEDBACK</text>
-      <text x="1000" y="292" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">CLASSIFIER</text>
-      <text x="1000" y="318" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">INTEGRATED</text>
-      <text x="1000" y="330" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">JOURNEY VIEW</text>
-      <text x="1000" y="356" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">DRIFT</text>
-      <text x="1000" y="368" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">DETECTION</text>
-      <text x="1000" y="394" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">ROUTING</text>
-      <text x="1000" y="406" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">LOGIC</text>
-
-      <!-- Customer care still feeds it -->
-      <rect x="940" y="515" width="120" height="80" fill="#0A0A0A"/>
-      <text x="1000" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Feedback</text>
-      <text x="1000" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Customer care</text>
-      <text x="1000" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">FAIRING · WHATSAPP</text>
-
-      <!-- Continuous feedback loop -->
-      <line x1="1000" y1="515" x2="1000" y2="435" stroke="#1E6FFF" stroke-width="1.5" marker-end="url(#ar2a)"/>
-
-      <!-- Intelligence feeds brief - SOLID NOW, not dashed -->
-      <path d="M 940 245 L 600 245" stroke="#1E6FFF" stroke-width="1.5" fill="none" marker-end="url(#ar2a)"/>
-      <text x="770" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">CONTINUOUS PATTERN FEED</text>
-
-      <!-- Intelligence feeds routing -->
-      <path d="M 940 415 L 320 555" stroke="#1E6FFF" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
-
       <!-- Outer frame -->
-      <rect x="120" y="20" width="940" height="660" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+      <rect x="120" y="20" width="960" height="700" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+
+      <!-- BAND LABELS -->
+      <text x="20" y="85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">UPSTREAM</text>
+      <text x="20" y="97" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">CREATIVE</text>
+
+      <text x="20" y="245" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">BRIEF &amp;</text>
+      <text x="20" y="257" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">CONCEPT</text>
+
+      <text x="20" y="420" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">PRODUCTION</text>
+
+      <text x="20" y="585" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">DISTRIBUTION</text>
+
+      <!-- Dividers - stop short of intelligence column on right -->
+      <line x1="120" y1="170" x2="920" y2="170" stroke="#E5E5E5" stroke-width="1"/>
+      <line x1="120" y1="340" x2="920" y2="340" stroke="#E5E5E5" stroke-width="1"/>
+      <line x1="120" y1="510" x2="1080" y2="510" stroke="#E5E5E5" stroke-width="1"/>
+
+      <!-- BAND 1 — y 40 to 140 -->
+      <rect x="140" y="40" width="200" height="100" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="240" y="76" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Yearly inspiration</text>
+      <text x="240" y="96" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Creative directors</text>
+      <text x="240" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">UNCHANGED</text>
+
+      <rect x="400" y="40" width="200" height="100" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="500" y="76" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Collection design</text>
+      <text x="500" y="96" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Design team</text>
+      <text x="500" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">UNCHANGED</text>
+
+      <rect x="660" y="40" width="200" height="100" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="760" y="76" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Merch finalisation</text>
+      <text x="760" y="96" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Merch team</text>
+      <text x="760" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">UNCHANGED</text>
+
+      <!-- Arrows from band 1 to brief -->
+      <line x1="240" y1="140" x2="240" y2="185" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="240" y1="185" x2="500" y2="185" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="760" y1="140" x2="760" y2="185" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="760" y1="185" x2="500" y2="185" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="500" y1="140" x2="500" y2="205" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+
+      <!-- BAND 2 - BRIEF & CONCEPT — y 210 to 320 -->
+      <rect x="400" y="210" width="200" height="110" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+      <text x="500" y="240" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Marketing brief</text>
+      <text x="500" y="260" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Brand &amp; marketing</text>
+      <text x="500" y="285" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#5C6066">+ INSIGHT FROM</text>
+      <text x="500" y="300" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">FEEDBACK LAYER</text>
+
+      <rect x="660" y="210" width="200" height="110" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="760" y="240" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Creative concept</text>
+      <text x="760" y="260" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Creative head &amp; VD head</text>
+      <text x="760" y="285" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ CHANNEL-BRIEF</text>
+      <text x="760" y="300" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">DRAFTING SUPPORT</text>
+
+      <line x1="600" y1="265" x2="660" y2="265" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+      <line x1="760" y1="320" x2="760" y2="375" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+
+      <!-- BAND 3 - PRODUCTION — y 380 to 480 -->
+      <rect x="660" y="380" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="760" y="416" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Photoshoot</text>
+      <text x="760" y="436" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Production head + external</text>
+      <text x="760" y="460" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#0A7C53">UNCHANGED — CRAFT WORK</text>
+
+      <line x1="660" y1="430" x2="600" y2="430" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+
+      <rect x="400" y="380" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="500" y="416" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Post-production</text>
+      <text x="500" y="436" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">VD team</text>
+      <text x="500" y="460" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#0A7C53">UNCHANGED — HUMAN SIGN-OFF</text>
+
+      <line x1="400" y1="430" x2="340" y2="430" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+
+      <rect x="140" y="380" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="240" y="416" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Channel packaging</text>
+      <text x="240" y="436" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">VD + content writing</text>
+      <text x="240" y="460" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ DRIFT CHECK</text>
+
+      <!-- Distribution branch arrows -->
+      <line x1="240" y1="480" x2="240" y2="540" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+      <line x1="240" y1="498" x2="430" y2="498" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="430" y1="498" x2="430" y2="540" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+      <line x1="240" y1="498" x2="630" y2="498" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="630" y1="498" x2="630" y2="540" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+      <line x1="240" y1="498" x2="830" y2="498" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="830" y1="498" x2="830" y2="540" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+      <line x1="240" y1="498" x2="990" y2="498" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="990" y1="498" x2="990" y2="540" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+
+      <!-- BAND 4 - DISTRIBUTION — y 545 to 625 -->
+      <rect x="140" y="545" width="180" height="80" fill="#0A0A0A"/>
+      <text x="230" y="575" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Newsletter</text>
+      <text x="230" y="593" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">CRM lead</text>
+      <text x="230" y="610" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ ROUTING LAYER</text>
+
+      <rect x="340" y="545" width="180" height="80" fill="#0A0A0A"/>
+      <text x="430" y="575" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">WhatsApp</text>
+      <text x="430" y="593" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">CRM lead</text>
+      <text x="430" y="610" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ ROUTING LAYER</text>
+
+      <rect x="540" y="545" width="180" height="80" fill="#0A0A0A"/>
+      <text x="630" y="575" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Web</text>
+      <text x="630" y="593" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Web lead</text>
+      <text x="630" y="610" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ STATE-AWARE</text>
+
+      <rect x="740" y="545" width="180" height="80" fill="#0A0A0A"/>
+      <text x="830" y="575" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Paid ads</text>
+      <text x="830" y="593" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Ads lead</text>
+      <text x="830" y="610" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ COPY VARIATION</text>
+
+      <rect x="940" y="545" width="120" height="80" fill="#0A0A0A"/>
+      <text x="1000" y="575" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Social</text>
+      <text x="1000" y="593" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Brand team</text>
+      <text x="1000" y="610" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">UNCHANGED</text>
+
+      <!-- INTELLIGENCE LAYER — y 210 to 480, tucked in right column -->
+      <rect x="940" y="210" width="120" height="270" fill="#E8F0FF" stroke="#1E6FFF" stroke-width="1.5"/>
+      <text x="1000" y="240" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#0A0A0A">Intelligence</text>
+      <text x="1000" y="256" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#0A0A0A">layer</text>
+      <line x1="960" y1="272" x2="1040" y2="272" stroke="#1E6FFF" stroke-width="1"/>
+      <text x="1000" y="296" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">FEEDBACK</text>
+      <text x="1000" y="308" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">CLASSIFIER</text>
+      <text x="1000" y="334" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">INTEGRATED</text>
+      <text x="1000" y="346" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">JOURNEY VIEW</text>
+      <text x="1000" y="372" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">DRIFT</text>
+      <text x="1000" y="384" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">DETECTION</text>
+      <text x="1000" y="410" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">ROUTING</text>
+      <text x="1000" y="422" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">LOGIC</text>
+      <text x="1000" y="448" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">HOMEPAGE</text>
+      <text x="1000" y="460" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">VARIANT TEST</text>
+
+      <!-- Feedback feeds intelligence (solid blue up) -->
+      <line x1="1000" y1="545" x2="1000" y2="485" stroke="#1E6FFF" stroke-width="1.5" marker-end="url(#ar2a)"/>
+
+      <!-- Intelligence feeds brief - SOLID. Routes through corridor between brief and production bands to avoid card overlap -->
+      <path d="M 940 360 L 500 360 L 500 320" stroke="#1E6FFF" stroke-width="1.5" fill="none" marker-end="url(#ar2a)"/>
+      <text x="720" y="354" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1.5" fill="#1E6FFF">CONTINUOUS PATTERN FEED</text>
 
       <!-- Caption -->
-      <text x="120" y="700" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">FIG · 02 — FUTURE-STATE PROCESS, INTELLIGENCE LAYER IN BLUE</text>
-
-      <!-- Legend strip below -->
-      <line x1="120" y1="720" x2="1060" y2="720" stroke="#E5E5E5" stroke-width="1"/>
-      <text x="120" y="745" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">UNCHANGED IN GREEN · INTELLIGENCE IN BLUE · LOOP NOW CLOSED</text>
+      <text x="120" y="745" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">FIG · 02 — FUTURE-STATE PROCESS, INTELLIGENCE LAYER IN BLUE</text>
     </svg>
   </div>
 
@@ -1571,26 +1562,6 @@ footer {
           <li>
             <span class="doc-name">Latest site performance reports if available</span>
             <span class="doc-why">Performance baseline</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="docgroup">
-      <div class="docgroup-head">
-        <div class="docgroup-title">Group E<em>People we need in the next session</em></div>
-        <ul class="doclist">
-          <li>
-            <span class="doc-name">Creative director &amp; co-founder</span>
-            <span class="doc-why">Doctrine cannot be built without her voice</span>
-          </li>
-          <li>
-            <span class="doc-name">Customer care lead</span>
-            <span class="doc-why">Deferred from this session</span>
-          </li>
-          <li>
-            <span class="doc-name">CRM lead</span>
-            <span class="doc-why">NL and WhatsApp workflow owner</span>
           </li>
         </ul>
       </div>
