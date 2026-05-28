@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand &amp; Marketing — Discovery Readout</title>
+<meta name="description" content="As-is process, problems, gaps, and future-state for the brand & marketing function.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0A0A0A;
+  --ink-2: #1A1A1A;
+  --muted: #5C6066;
+  --muted-2: #8A8F96;
+  --rule: #E5E5E5;
+  --rule-2: #F0F0F0;
+  --paper: #FFFFFF;
+  --paper-2: #FAFAF8;
+  --paper-3: #F4F4F1;
+  --accent: #1E6FFF;
+  --accent-soft: #E8F0FF;
+  --warn: #C0392B;
+  --ok: #0A7C53;
+  --f-display: 'Inter Tight', -apple-system, sans-serif;
+  --f-serif: 'Source Serif 4', Georgia, serif;
+  --f-mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--f-display);
+  color: var(--ink);
+  background: var(--paper);
+  font-feature-settings: "ss01","cv11","tnum";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+::selection { background: var(--ink); color: var(--paper); }
+
+/* ============ TOP RAIL ============ */
+.rail {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rail .left { display: flex; gap: 24px; }
+.rail .right { color: var(--ink); }
+.rail .crumb { color: var(--accent); }
+
+/* ============ PAGE WRAP ============ */
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* ============ COVER ============ */
+.cover {
+  padding: 200px 0 140px;
+  border-bottom: 1px solid var(--ink);
+}
+.cover .eyebrow {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 48px;
+}
+.cover h1 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(56px, 7vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin-bottom: 56px;
+  max-width: 1000px;
+}
+.cover h1 em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.cover .lede {
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  max-width: 720px;
+  margin-bottom: 64px;
+}
+.cover .meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--ink);
+  padding-top: 24px;
+  gap: 0;
+}
+.cover .meta > div {
+  border-right: 1px solid var(--rule);
+  padding-right: 24px;
+}
+.cover .meta > div:last-child { border-right: none; }
+.cover .meta dt {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.cover .meta dd {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* ============ TOC ============ */
+.toc {
+  padding: 64px 0 80px;
+  border-bottom: 1px solid var(--rule);
+}
+.toc-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+.toc-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.toc-list a {
+  display: grid;
+  grid-template-columns: 80px 1fr 200px;
+  gap: 32px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+  align-items: baseline;
+  transition: padding-left 0.2s ease, color 0.2s ease;
+}
+.toc-list a:hover { padding-left: 12px; color: var(--accent); }
+.toc-list .num {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.toc-list .title {
+  font-family: var(--f-display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.toc-list .desc {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ============ CHAPTER ============ */
+section.ch {
+  padding: 120px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ch-head {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 48px;
+  margin-bottom: 80px;
+  align-items: start;
+}
+.ch-num {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 8px;
+}
+.ch-title {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(38px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+  max-width: 900px;
+}
+.ch-title em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.ch-kicker {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 720px;
+}
+
+/* ============ BODY ============ */
+.body {
+  margin-left: 168px;
+  max-width: 880px;
+}
+.body p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin-bottom: 24px;
+  color: var(--ink-2);
+}
+.body p strong { color: var(--ink); font-weight: 500; }
+.body p em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--ink); }
+.body h3 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  margin: 48px 0 16px;
+}
+
+/* ============ MAP (CH 1) ============ */
+.mapwrap {
+  margin-left: 168px;
+  margin-bottom: 56px;
+}
+.maplegend {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 32px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.maplegend span { display: flex; align-items: center; gap: 8px; }
+.maplegend span::before {
+  content: '';
+  width: 14px; height: 14px;
+  border: 1px solid var(--ink);
+}
+.maplegend .upstream::before { background: var(--paper-3); }
+.maplegend .core::before { background: var(--paper); }
+.maplegend .channel::before { background: var(--ink); }
+.maplegend .feedback::before { background: var(--accent-soft); border-color: var(--accent); }
+
+svg.map {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: var(--f-display);
+}
+
+/* ============ PROCESS STAGES (CH 2) ============ */
+.stages {
+  margin-left: 168px;
+}
+.stage {
+  display: grid;
+  grid-template-columns: 56px 200px 1fr;
+  gap: 32px;
+  padding: 28px 0;
+  border-top: 1px solid var(--rule);
+  align-items: start;
+}
+.stage:last-child { border-bottom: 1px solid var(--rule); }
+.stage .stage-num {
+  font-family: var(--f-mono);
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  padding-top: 2px;
+}
+.stage .stage-name {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+.stage .stage-role {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 8px;
+}
+.stage .stage-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.stage .stage-output {
+  margin-top: 12px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.stage .stage-output strong {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 500;
+  margin-right: 12px;
+}
+
+/* ============ PROBLEMS (CH 3) ============ */
+.problems {
+  margin-left: 168px;
+}
+.problem {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 32px;
+  padding: 32px 0;
+  border-top: 1px solid var(--rule);
+}
+.problem:last-child { border-bottom: 1px solid var(--rule); }
+.problem .p-id {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding-top: 6px;
+}
+.problem h4 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+  margin-bottom: 12px;
+}
+.problem p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  margin-bottom: 16px;
+  max-width: 700px;
+}
+.problem .quote {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+  border-left: 2px solid var(--accent);
+  padding-left: 20px;
+  margin: 16px 0;
+  max-width: 700px;
+}
+.problem .attribution {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ============ GAPS (CH 4) ============ */
+.gaps {
+  margin-left: 168px;
+}
+.gap {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr;
+  gap: 40px;
+  padding: 40px 0;
+  border-top: 1px solid var(--rule);
+  align-items: start;
+}
+.gap:last-child { border-bottom: 1px solid var(--rule); }
+.gap .gap-id {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  padding-top: 6px;
+}
+.gap h4 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  line-height: 1.15;
+}
+.gap .gap-current {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.gap .gap-current strong {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--warn);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.gap .gap-proposed {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.gap .gap-proposed strong {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ok);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.gap .gap-note {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-2);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.gap .gap-note strong {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 500;
+  margin-right: 8px;
+}
+
+/* ============ FUTURE STATE (CH 5) ============ */
+.futurewrap { margin-left: 168px; }
+svg.future {
+  width: 100%; height: auto; display: block;
+  margin-bottom: 56px;
+  font-family: var(--f-display);
+}
+
+.principles {
+  margin-left: 168px;
+  border-top: 1px solid var(--ink);
+  padding-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.principle {
+  padding: 0 32px;
+  border-right: 1px solid var(--rule);
+}
+.principle:first-child { padding-left: 0; }
+.principle:last-child { padding-right: 0; border-right: none; }
+.principle .pr-num {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.principle h4 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  margin-bottom: 14px;
+  line-height: 1.25;
+}
+.principle p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ============ DOCS REQUEST (CH 6) ============ */
+.docs {
+  margin-left: 168px;
+}
+.docgroup {
+  border-top: 1px solid var(--ink);
+  padding: 32px 0;
+}
+.docgroup:last-child { border-bottom: 1px solid var(--ink); }
+.docgroup-head {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.docgroup-title {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.docgroup-title em {
+  display: block;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-transform: none;
+  margin-top: 6px;
+}
+.doclist { list-style: none; }
+.doclist li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule-2);
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 24px;
+  align-items: baseline;
+}
+.doclist li:last-child { border-bottom: none; }
+.doclist .doc-name {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.doclist .doc-why {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ============ CLOSING ============ */
+.closing {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 140px 0;
+  border-top: 1px solid var(--ink);
+}
+.closing-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 48px;
+}
+.closing h2 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(40px, 5.5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  max-width: 900px;
+  margin-bottom: 40px;
+}
+.closing h2 em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.closing p {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--muted-2);
+  max-width: 720px;
+}
+
+footer {
+  background: var(--ink);
+  color: var(--muted-2);
+  padding: 32px 48px;
+  border-top: 1px solid #1A1A1A;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ============ REVEAL ============ */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+  .rail { padding: 14px 24px; }
+  .rail .left { gap: 14px; }
+  .wrap { padding: 0 24px; }
+  .cover { padding: 160px 0 80px; }
+  .cover .meta { grid-template-columns: 1fr 1fr; gap: 24px 0; border-top: 1px solid var(--ink); }
+  .cover .meta > div { border-right: none; padding-right: 0; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+  .toc-list a { grid-template-columns: 60px 1fr; gap: 16px; }
+  .toc-list .desc { display: none; }
+  .ch-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 48px; }
+  .ch-num { padding-top: 0; }
+  .body, .mapwrap, .stages, .problems, .gaps, .futurewrap, .principles, .docs { margin-left: 0; }
+  .stage { grid-template-columns: 40px 1fr; gap: 16px; }
+  .stage .stage-desc { grid-column: 1 / -1; }
+  .problem { grid-template-columns: 56px 1fr; gap: 20px; }
+  .gap { grid-template-columns: 56px 1fr; gap: 20px; }
+  .gap .gap-proposed { grid-column: 2; }
+  .principles { grid-template-columns: 1fr; }
+  .principle { padding: 24px 0; border-right: none; border-bottom: 1px solid var(--rule); }
+  .principle:last-child { border-bottom: none; }
+  .docgroup-head { grid-template-columns: 1fr; gap: 16px; }
+  .doclist li { grid-template-columns: 1fr; gap: 4px; }
+  .doclist .doc-why { text-align: left; }
+  .closing { padding: 80px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="rail">
+  <div class="left">
+    <span>Confidential</span>
+    <span class="crumb">Brand &amp; Marketing / Readout</span>
+  </div>
+  <div class="right">v1.0</div>
+</div>
+
+<div class="wrap">
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="eyebrow">Discovery / 01 of 04</div>
+  <h1>The brand <em>thinks</em> well.<br>The handoffs <em>thin</em> the signal.</h1>
+  <p class="lede">A readout of the brand and marketing function as it operates today — drawn strictly from what was said in the discovery workshop. Then where the system bends, where intervention is realistic for a craft-led brand, and how the same process flows after.</p>
+  <dl class="meta">
+    <div>
+      <dt>Document</dt>
+      <dd>Brand &amp; marketing readout</dd>
+    </div>
+    <div>
+      <dt>Source</dt>
+      <dd>Discovery workshop transcript</dd>
+    </div>
+    <div>
+      <dt>Audience</dt>
+      <dd>Internal — outcome team</dd>
+    </div>
+    <div>
+      <dt>Format</dt>
+      <dd>Roles only, no individuals</dd>
+    </div>
+  </dl>
+</section>
+
+<!-- ============ TOC ============ -->
+<section class="toc">
+  <div class="toc-eyebrow">Contents</div>
+  <div class="toc-list">
+    <a href="#one">
+      <span class="num">01</span>
+      <span class="title">The current process, mapped</span>
+      <span class="desc">As-is diagram</span>
+    </a>
+    <a href="#two">
+      <span class="num">02</span>
+      <span class="title">The same process, explained</span>
+      <span class="desc">Eight stages, role by role</span>
+    </a>
+    <a href="#three">
+      <span class="num">03</span>
+      <span class="title">The problems the team named</span>
+      <span class="desc">Strictly from the room</span>
+    </a>
+    <a href="#four">
+      <span class="num">04</span>
+      <span class="title">The gaps we can fix</span>
+      <span class="desc">Where intervention is realistic</span>
+    </a>
+    <a href="#five">
+      <span class="num">05</span>
+      <span class="title">The future-state process</span>
+      <span class="desc">Same craft, less drift</span>
+    </a>
+    <a href="#six">
+      <span class="num">06</span>
+      <span class="title">What we need from the team</span>
+      <span class="desc">Document request</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ CHAPTER ONE ============ -->
+<section class="ch" id="one">
+  <div class="ch-head">
+    <div class="ch-num">Chapter 01</div>
+    <div>
+      <h1 class="ch-title">The current process, <em>mapped</em>.</h1>
+      <p class="ch-kicker">A single canvas. Four bands — upstream creative, brief and concept, production, channel distribution — and the feedback loop that closes back to the brief. Roles are named; individuals are not.</p>
+    </div>
+  </div>
+
+  <div class="mapwrap">
+    <div class="maplegend">
+      <span class="upstream">Upstream creative</span>
+      <span class="core">Brief &amp; production</span>
+      <span class="channel">Distribution</span>
+      <span class="feedback">Feedback loop</span>
+    </div>
+
+    <svg class="map" viewBox="0 0 1080 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="As-is process map of the brand and marketing function">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L9 5L0 10" fill="none" stroke="#0A0A0A" stroke-width="1.2"/>
+        </marker>
+        <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L9 5L0 10" fill="none" stroke="#1E6FFF" stroke-width="1.2"/>
+        </marker>
+      </defs>
+
+      <!-- BAND LABELS (left column) -->
+      <text x="20" y="80" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">UPSTREAM</text>
+      <text x="20" y="92" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">CREATIVE</text>
+
+      <text x="20" y="240" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">BRIEF &amp;</text>
+      <text x="20" y="252" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">CONCEPT</text>
+
+      <text x="20" y="400" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">PRODUCTION</text>
+
+      <text x="20" y="560" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">DISTRIBUTION</text>
+
+      <!-- HORIZONTAL BAND DIVIDERS -->
+      <line x1="120" y1="160" x2="1060" y2="160" stroke="#E5E5E5" stroke-width="1"/>
+      <line x1="120" y1="320" x2="1060" y2="320" stroke="#E5E5E5" stroke-width="1"/>
+      <line x1="120" y1="480" x2="1060" y2="480" stroke="#E5E5E5" stroke-width="1"/>
+
+      <!-- UPSTREAM (Band 1) -->
+      <rect x="140" y="40" width="200" height="90" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="240" y="72" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Yearly inspiration</text>
+      <text x="240" y="92" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Creative directors</text>
+      <text x="240" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#1E6FFF">SIGN-OFF · CD &amp; CO-FOUNDER</text>
+
+      <rect x="400" y="40" width="200" height="90" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="500" y="72" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Collection design</text>
+      <text x="500" y="92" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Design team</text>
+      <text x="500" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">OUTPUT · LOOKBOOK</text>
+
+      <rect x="660" y="40" width="200" height="90" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="760" y="72" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Merch finalisation</text>
+      <text x="760" y="92" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Merch team</text>
+      <text x="760" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">OUTPUT · SEASON PLAN</text>
+
+      <!-- Arrows down to band 2 -->
+      <line x1="500" y1="135" x2="500" y2="190" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+      <line x1="280" y1="135" x2="460" y2="190" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="720" y1="135" x2="540" y2="190" stroke="#0A0A0A" stroke-width="1"/>
+
+      <!-- BRIEF & CONCEPT (Band 2) -->
+      <rect x="400" y="195" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+      <text x="500" y="225" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Marketing brief</text>
+      <text x="500" y="245" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Brand &amp; marketing</text>
+      <text x="500" y="263" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">AUDIENCE · OBJECTIVES</text>
+      <text x="500" y="278" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">PILLARS · CHANNEL MIX</text>
+
+      <line x1="600" y1="245" x2="660" y2="245" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+
+      <rect x="660" y="195" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="760" y="225" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Creative concept</text>
+      <text x="760" y="245" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Creative head &amp; VD head</text>
+      <text x="760" y="263" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">SHOOT DIRECTION</text>
+      <text x="760" y="278" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">VIDEO OR STILLS</text>
+
+      <line x1="760" y1="300" x2="760" y2="350" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+
+      <!-- PRODUCTION (Band 3) -->
+      <rect x="660" y="355" width="200" height="90" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="760" y="385" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Photoshoot</text>
+      <text x="760" y="405" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Production head + external</text>
+      <text x="760" y="423" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">PHOTOG · STYLIST · MODELS</text>
+
+      <line x1="660" y1="400" x2="600" y2="400" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+
+      <rect x="400" y="355" width="200" height="90" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="500" y="385" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Post-production</text>
+      <text x="500" y="405" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">VD team</text>
+      <text x="500" y="423" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">TREATMENT · SIGN-OFF</text>
+
+      <line x1="400" y1="400" x2="340" y2="400" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+
+      <rect x="140" y="355" width="200" height="90" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="240" y="385" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Channel packaging</text>
+      <text x="240" y="405" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">VD team + content writing</text>
+      <text x="240" y="423" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">PER-CHANNEL TREATMENT</text>
+
+      <line x1="240" y1="450" x2="240" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+
+      <!-- DISTRIBUTION (Band 4) - all dark cards -->
+      <rect x="140" y="515" width="180" height="80" fill="#0A0A0A"/>
+      <text x="230" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Newsletter</text>
+      <text x="230" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">CRM lead</text>
+      <text x="230" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">MOENGAGE</text>
+
+      <rect x="340" y="515" width="180" height="80" fill="#0A0A0A"/>
+      <text x="430" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">WhatsApp</text>
+      <text x="430" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">CRM lead</text>
+      <text x="430" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">GOQUICK</text>
+
+      <rect x="540" y="515" width="180" height="80" fill="#0A0A0A"/>
+      <text x="630" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Web</text>
+      <text x="630" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Web lead</text>
+      <text x="630" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">SHOPIFY · MAKER</text>
+
+      <rect x="740" y="515" width="180" height="80" fill="#0A0A0A"/>
+      <text x="830" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Paid ads</text>
+      <text x="830" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Ads lead</text>
+      <text x="830" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">META · PINTEREST</text>
+
+      <rect x="940" y="515" width="120" height="80" fill="#0A0A0A"/>
+      <text x="1000" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Social</text>
+      <text x="1000" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Brand team</text>
+      <text x="1000" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">IG · YT · PIN</text>
+
+      <!-- Distribution arrows from packaging -->
+      <line x1="240" y1="450" x2="240" y2="510" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="240" y1="485" x2="430" y2="485" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="430" y1="485" x2="430" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+      <line x1="240" y1="485" x2="630" y2="485" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="630" y1="485" x2="630" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+      <line x1="240" y1="485" x2="830" y2="485" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="830" y1="485" x2="830" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+      <line x1="240" y1="485" x2="1000" y2="485" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="1000" y1="485" x2="1000" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar)"/>
+
+      <!-- FEEDBACK LOOP (right column) -->
+      <rect x="940" y="195" width="120" height="100" fill="#E8F0FF" stroke="#1E6FFF" stroke-width="1"/>
+      <text x="1000" y="225" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#0A0A0A">Feedback</text>
+      <text x="1000" y="245" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#5C6066">Customer care</text>
+      <text x="1000" y="263" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">FAIRING · WHATSAPP</text>
+      <text x="1000" y="278" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">GOOGLE SHEET</text>
+
+      <line x1="1000" y1="515" x2="1000" y2="300" stroke="#1E6FFF" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#ara)"/>
+
+      <text x="1010" y="420" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">FEEDBACK</text>
+      <text x="1010" y="432" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">CYCLE</text>
+
+      <!-- BACK LOOP from feedback to brief (dashed) -->
+      <path d="M 940 245 L 600 245" stroke="#1E6FFF" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+      <text x="770" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">MANUAL ROUTING TODAY</text>
+
+      <!-- Outer frame -->
+      <rect x="120" y="20" width="940" height="660" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+
+      <!-- Caption -->
+      <text x="120" y="700" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">FIG · 01 — AS-IS PROCESS MAP, ROLE VIEW</text>
+    </svg>
+  </div>
+
+  <div class="body">
+    <p>The map reads top to bottom. Upstream creative — the deepest and earliest work — sits at the top, far ahead of any campaign. The brief and concept layer translates that work into operational instructions. Production builds the assets. Distribution sends them out across five channels. The feedback loop runs back along the right side, but the dashed line is significant — that loop is <em>manual today, and routes by hand from a Google Sheet to tech, quality, or digital teams as relevant</em>. It does not, in any structured way, return to brief.</p>
+    <p>Two observations on the map itself. <strong>First, the brief sits at the centre.</strong> Everything upstream funnels into it; everything downstream is shaped by it. This is why drift at the brief layer compounds — every channel downstream inherits the drift. <strong>Second, the only loop in the system is half-closed.</strong> Customer feedback flows out of the channels, but it does not flow back into the brief in any systematic way. The brand learns from customers transactionally, not strategically.</p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER TWO ============ -->
+<section class="ch" id="two">
+  <div class="ch-head">
+    <div class="ch-num">Chapter 02</div>
+    <div>
+      <h1 class="ch-title">The same process, <em>explained</em>.</h1>
+      <p class="ch-kicker">Eight stages from the yearly inspiration deck to the customer's inbox. Each stage names the role that owns it, the output it produces, and what the next stage receives.</p>
+    </div>
+  </div>
+
+  <div class="stages">
+
+    <div class="stage">
+      <div class="stage-num">01</div>
+      <div>
+        <div class="stage-name">Yearly inspiration</div>
+        <div class="stage-role">Creative directors</div>
+      </div>
+      <div>
+        <div class="stage-desc">A full year ahead of season, creative directors develop the inspiration deck and overarching concept for the year — Rivers of India, for example, with each river as a sub-theme. The deck is signed off by the creative director and co-founder before anything else moves.</div>
+        <div class="stage-output"><strong>Output</strong>Annual concept deck, signed off</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">02</div>
+      <div>
+        <div class="stage-name">Collection design &amp; merch finalisation</div>
+        <div class="stage-role">Design team · Merch team</div>
+      </div>
+      <div>
+        <div class="stage-desc">Design team translates the year's theme into actual collections, producing the lookbook. In parallel, merch finalises which products are being made and produces the season plan — sell-through targets, business objectives, the commercial frame.</div>
+        <div class="stage-output"><strong>Output</strong>Lookbook + season plan</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">03</div>
+      <div>
+        <div class="stage-name">Design walkthrough</div>
+        <div class="stage-role">Design team → Brand &amp; marketing</div>
+      </div>
+      <div>
+        <div class="stage-desc">First moment the brand team meets the physical product. Design walks through differentiators, the newness coming into the season, the design intent. Brand team absorbs this as raw material for the brief.</div>
+        <div class="stage-output"><strong>Output</strong>Shared understanding · meeting notes</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">04</div>
+      <div>
+        <div class="stage-name">Marketing brief</div>
+        <div class="stage-role">Brand &amp; marketing lead</div>
+      </div>
+      <div>
+        <div class="stage-desc">The central document. Encapsulates lookbook and season plan, then layers on audiences (primary, secondary, tertiary), key talking points, business objectives, the four pillars overlay (occasion, styling, silhouettes, craft), and the marketing mix channel plan.</div>
+        <div class="stage-output"><strong>Output</strong>Marketing brief deck</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">05</div>
+      <div>
+        <div class="stage-name">Creative concept</div>
+        <div class="stage-role">Creative head · VD head</div>
+      </div>
+      <div>
+        <div class="stage-desc">Marketing brief handed across. Creative concept gets developed — visual references, treatment direction, whether the campaign leads with video or stills, the activation calendar. This is where the brief becomes a shoot direction.</div>
+        <div class="stage-output"><strong>Output</strong>Creative concept deck</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">06</div>
+      <div>
+        <div class="stage-name">Photoshoot</div>
+        <div class="stage-role">Production head + external partners</div>
+      </div>
+      <div>
+        <div class="stage-desc">Cross-functional production. In-house: production head, art director, content producer, photographers. External: photographers, videographers, model agencies, full production houses for tentpole campaigns. The shoot is craft work and stays so.</div>
+        <div class="stage-output"><strong>Output</strong>Raw photography + video</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">07</div>
+      <div>
+        <div class="stage-name">Post-production &amp; packaging</div>
+        <div class="stage-role">VD team · Content writing</div>
+      </div>
+      <div>
+        <div class="stage-desc">Videos treated. Stills colour-graded. Copy written. Then the same overarching theme packaged differently for each channel: NL one way, ad another, social with more play, catalogues and PR with a third treatment. Photography or VD team sign-off is required at this gate.</div>
+        <div class="stage-output"><strong>Output</strong>Channel-ready assets</div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">08</div>
+      <div>
+        <div class="stage-name">Channel distribution</div>
+        <div class="stage-role">Channel leads · Tech</div>
+      </div>
+      <div>
+        <div class="stage-desc">Each channel runs its own send. Newsletters: Figma file from content + VD, tech converts to HTML, MoEngage dispatches to cohorts. WhatsApp: same brief-to-build flow through GoQuick. Web: launched by web lead. Ads: paid lead. Social: brand team. Routing decisions — storytelling page versus PLP versus PDP — sit with the channel lead in conversation with the brand team.</div>
+        <div class="stage-output"><strong>Output</strong>Live customer-facing campaign</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CHAPTER THREE ============ -->
+<section class="ch" id="three">
+  <div class="ch-head">
+    <div class="ch-num">Chapter 03</div>
+    <div>
+      <h1 class="ch-title">The problems <em>the team named</em>.</h1>
+      <p class="ch-kicker">Drawn verbatim from the workshop. Each one was raised by the role that owns it. Nothing here is hypothetical or imported from outside.</p>
+    </div>
+  </div>
+
+  <div class="problems">
+
+    <div class="problem">
+      <div class="p-id">P · 01</div>
+      <div>
+        <h4>Brief drifts through three interpretations</h4>
+        <p>Marketing writes the brief. Content reads it and writes copy in their interpretation. Visual design reads the copy and the brief and designs in their interpretation. By the time the asset is ready, the output is sometimes far removed from the original intent — and the team has to revisit the brief to re-anchor.</p>
+        <div class="quote">What we found recently is that the actual brief versus the final output is sometimes quite removed from each other. So we have to keep revisiting the brief and understanding what the intent was.</div>
+        <div class="attribution">Brand &amp; marketing lead</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="p-id">P · 02</div>
+      <div>
+        <h4>Ad variation cannot keep up with funnel needs</h4>
+        <p>The team would like to produce more ad variations across different funnel stages and audiences than they currently can. Production capacity scales linearly with people — the system has no leverage at this layer.</p>
+        <div class="quote">For ads, if you want to do various kinds in various funnels, I don't think we are able to do as much as we would like.</div>
+        <div class="attribution">Brand &amp; marketing lead</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="p-id">P · 03</div>
+      <div>
+        <h4>One asset, many occasions — a hand-craft problem</h4>
+        <p>Showing the same product across multiple occasions — travel, office, dinner — requires going back to the stylist and reworking the asset. The shoot itself is a craft act that the team is rightly protective of; the rework on top of it is what drains time.</p>
+        <div class="quote">When we do a shoot, we really struggle taking that asset back and contextualising it for the occasion and styling we're talking about.</div>
+        <div class="attribution">Brand &amp; marketing lead</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="p-id">P · 04</div>
+      <div>
+        <h4>Sign-offs are the visible bottleneck</h4>
+        <p>Every asset needs sign-off from photography or VD team. The discipline is the source of the brand's visual rigour — and also where everything queues. Removing the sign-off would damage the brand. Speeding it up is a real question.</p>
+        <div class="quote">Everything we do ultimately has to be signed off either by the photography team or the VD team. So that again sometimes becomes the bottleneck.</div>
+        <div class="attribution">Brand &amp; marketing lead</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="p-id">P · 05</div>
+      <div>
+        <h4>Reporting lives inside each channel</h4>
+        <p>NL reports on opens and clicks. WhatsApp reports on its own funnel. Web reports on site behaviour. Each channel lead reads their own data with rigour. What no one has is the integrated view of a single customer's behaviour as it threads across all the channels at once.</p>
+        <div class="quote">All of our understanding is very specific to my channel — what is working, what is not. We don't look at it from an overall view.</div>
+        <div class="attribution">Web &amp; digital lead</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="p-id">P · 06</div>
+      <div>
+        <h4>Customer feedback is compiled by hand</h4>
+        <p>Post-purchase feedback comes in through Fairing on-site and WhatsApp after delivery. The customer care team manually compiles it into a Google Sheet, reads it, and forwards specific items to tech, quality, or digital as relevant. Patterns at scale are invisible.</p>
+        <div class="quote">We get the feedback in the form of a Google spreadsheet and we do the analysis, but this is all manual.</div>
+        <div class="attribution">Customer care lead</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="p-id">P · 07</div>
+      <div>
+        <h4>Per-channel briefing is repetitive</h4>
+        <p>From a single creative concept, the team writes a separate brief for each channel — NL, WhatsApp, ad, social — and walks each one through its own interpretation cycle. The same underlying intent gets re-encoded multiple times by hand.</p>
+        <div class="quote">From a channel perspective, once we know the overall creative concept, each of us also works on our individual campaign briefs.</div>
+        <div class="attribution">Channel team</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="p-id">P · 08</div>
+      <div>
+        <h4>Storytelling versus PDP is an unresolved routing question</h4>
+        <p>Storytelling pages build brand depth but lose conversion to the extra funnel step. Direct-to-PDP wins on numbers but feels thin on brand. There is no clean rule for when to route which customer where. The decision sits with the channel lead each time.</p>
+        <div class="quote">Storytelling pages versus going directly to the product page is a constant discussion we are having.</div>
+        <div class="attribution">Web &amp; digital lead</div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="p-id">P · 09</div>
+      <div>
+        <h4>The homepage does not yet carry the brand anchors</h4>
+        <p>The intended brand impression — design-led, contemporary Indian, mindful — was articulated clearly in the workshop. The CEO openly questioned whether the homepage today communicates this. A homepage rethink is already an informal topic of conversation inside the team.</p>
+        <div class="quote">I have been having a discussion on redoing the homepage because I do not think the messaging comes across.</div>
+        <div class="attribution">CEO &amp; co-founder</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CHAPTER FOUR ============ -->
+<section class="ch" id="four">
+  <div class="ch-head">
+    <div class="ch-num">Chapter 04</div>
+    <div>
+      <h1 class="ch-title">The gaps <em>we can fix</em>.</h1>
+      <p class="ch-kicker">Narrower than the problem list. Only the gaps where intervention is realistic and appropriate for a craft-led luxury brand. Each gap shows the current state, the proposed state, and a note on what the intervention does not touch.</p>
+    </div>
+  </div>
+
+  <div class="gaps">
+
+    <div class="gap">
+      <div class="gap-id">G · 01</div>
+      <div>
+        <h4>Brief drift in the newsletter cycle</h4>
+        <div class="gap-current">
+          <strong>Current</strong>
+          Marketing writes brief. Content rewrites in their interpretation. VD designs in their interpretation. Final output sometimes far from original intent. Team retroactively re-anchors by going back to the brief.
+        </div>
+      </div>
+      <div>
+        <div class="gap-proposed">
+          <strong>Proposed</strong>
+          A doctrine-aware checking layer reads the brief, the copy, and the design before sign-off, and flags drift between intent and output. The check is non-blocking — the human still decides. The system surfaces, the team rules.
+        </div>
+        <div class="gap-note">
+          <strong>Does not touch</strong>
+          The brief author, the copywriter, or the designer. None of them are replaced. The check is a second pair of eyes that operates against an explicit brand doctrine.
+        </div>
+      </div>
+    </div>
+
+    <div class="gap">
+      <div class="gap-id">G · 02</div>
+      <div>
+        <h4>Per-channel briefing repetition</h4>
+        <div class="gap-current">
+          <strong>Current</strong>
+          From one creative concept, separate briefs written by hand for NL, WhatsApp, ad, social, web. Each brief takes the same underlying intent and re-encodes it for the channel.
+        </div>
+      </div>
+      <div>
+        <div class="gap-proposed">
+          <strong>Proposed</strong>
+          The creative concept is the single input. The system drafts channel-specific brief skeletons, tuned to the voice and constraints of each channel. The marketing lead reads, edits, signs off. Blank-page tax removed; editorial control intact.
+        </div>
+        <div class="gap-note">
+          <strong>Does not touch</strong>
+          The creative concept itself, or the marketing lead's strategic call on what each channel should do. The system drafts; the human edits.
+        </div>
+      </div>
+    </div>
+
+    <div class="gap">
+      <div class="gap-id">G · 03</div>
+      <div>
+        <h4>Ad variation production capacity</h4>
+        <div class="gap-current">
+          <strong>Current</strong>
+          Team can produce a limited number of ad variations per shoot. Funnel stage and audience needs outrun what is operationally possible. Variation work is hand-crafted in design tools.
+        </div>
+      </div>
+      <div>
+        <div class="gap-proposed">
+          <strong>Proposed</strong>
+          Variation only in copy and layout — not in imagery. The system drafts copy and layout variants for an existing approved asset; the brand team reviews, refines, sends to paid. Imagery remains hand-shot, hand-treated. We do not generate photographs.
+        </div>
+        <div class="gap-note">
+          <strong>Does not touch</strong>
+          Photography. No image generation, no AI faces, no synthetic models. The brand's visual signature is human-shot and stays so.
+        </div>
+      </div>
+    </div>
+
+    <div class="gap">
+      <div class="gap-id">G · 04</div>
+      <div>
+        <h4>Channel-siloed reporting</h4>
+        <div class="gap-current">
+          <strong>Current</strong>
+          Each channel lead reports on their own surface. No single view of how a customer behaves across NL, WhatsApp, IG, web. Pattern recognition across the journey is not available to anyone.
+        </div>
+      </div>
+      <div>
+        <div class="gap-proposed">
+          <strong>Proposed</strong>
+          An integrated journey view above the existing channel tools. It pulls from each channel's data, stitches by customer identity, and surfaces a weekly read of how the journey actually flows. The channel leads keep their existing reports.
+        </div>
+        <div class="gap-note">
+          <strong>Does not touch</strong>
+          Anyone's existing reporting or ownership. This is a layer above, not a replacement.
+        </div>
+      </div>
+    </div>
+
+    <div class="gap">
+      <div class="gap-id">G · 05</div>
+      <div>
+        <h4>Manual feedback compilation</h4>
+        <div class="gap-current">
+          <strong>Current</strong>
+          Fairing and WhatsApp feedback compiled into a Google Sheet by hand. Routing to tech, quality, or digital teams is manual. No mechanism for pattern-level insight feeding back to brand.
+        </div>
+      </div>
+      <div>
+        <div class="gap-proposed">
+          <strong>Proposed</strong>
+          A classifier reads incoming feedback, themes it (fit, fabric, occasion, delivery, tech, brand), routes the operational items automatically, and surfaces a weekly pattern report to brand and marketing. The customer care lead reviews edge cases and the system's confidence scores.
+        </div>
+        <div class="gap-note">
+          <strong>Does not touch</strong>
+          The customer care team's judgement on individual cases. The system handles volume and pattern; the human handles nuance.
+        </div>
+      </div>
+    </div>
+
+    <div class="gap">
+      <div class="gap-id">G · 06</div>
+      <div>
+        <h4>Storytelling versus PDP routing</h4>
+        <div class="gap-current">
+          <strong>Current</strong>
+          Channel lead decides which page each campaign sends customers to, based on judgement and the sequence position of the send. No consistent rule. The storytelling-vs-conversion debate keeps returning.
+        </div>
+      </div>
+      <div>
+        <div class="gap-proposed">
+          <strong>Proposed</strong>
+          A routing logic based on customer state — new, returning, lapsed, logged in. New customers land on storytelling. Returning customers go directly to PDP. The rule is explicit and lives in the system, not in the channel lead's head.
+        </div>
+        <div class="gap-note">
+          <strong>Does not touch</strong>
+          The storytelling pages themselves. They stay — they serve the right customer. The brand-depth investment is not sacrificed; it is targeted.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CHAPTER FIVE ============ -->
+<section class="ch" id="five">
+  <div class="ch-head">
+    <div class="ch-num">Chapter 05</div>
+    <div>
+      <h1 class="ch-title">The future-state <em>process</em>.</h1>
+      <p class="ch-kicker">Same eight stages. Same roles. Same craft. The change is that intent now travels from brief to customer without thinning, and that feedback now travels from customer to brief without breaking.</p>
+    </div>
+  </div>
+
+  <div class="futurewrap">
+    <svg class="future" viewBox="0 0 1080 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Future-state process map">
+      <defs>
+        <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L9 5L0 10" fill="none" stroke="#0A0A0A" stroke-width="1.2"/>
+        </marker>
+        <marker id="ar2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L9 5L0 10" fill="none" stroke="#1E6FFF" stroke-width="1.2"/>
+        </marker>
+        <marker id="ar2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L9 5L0 10" fill="none" stroke="#0A7C53" stroke-width="1.2"/>
+        </marker>
+      </defs>
+
+      <!-- BAND LABELS -->
+      <text x="20" y="80" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">UPSTREAM</text>
+      <text x="20" y="92" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">CREATIVE</text>
+
+      <text x="20" y="240" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">BRIEF &amp;</text>
+      <text x="20" y="252" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">CONCEPT</text>
+
+      <text x="20" y="400" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">PRODUCTION</text>
+
+      <text x="20" y="560" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">DISTRIBUTION</text>
+
+      <!-- Dividers -->
+      <line x1="120" y1="160" x2="1060" y2="160" stroke="#E5E5E5" stroke-width="1"/>
+      <line x1="120" y1="320" x2="1060" y2="320" stroke="#E5E5E5" stroke-width="1"/>
+      <line x1="120" y1="480" x2="1060" y2="480" stroke="#E5E5E5" stroke-width="1"/>
+
+      <!-- BAND 1 -->
+      <rect x="140" y="40" width="200" height="90" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="240" y="72" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Yearly inspiration</text>
+      <text x="240" y="92" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Creative directors</text>
+      <text x="240" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">UNCHANGED</text>
+
+      <rect x="400" y="40" width="200" height="90" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="500" y="72" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Collection design</text>
+      <text x="500" y="92" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Design team</text>
+      <text x="500" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">UNCHANGED</text>
+
+      <rect x="660" y="40" width="200" height="90" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="760" y="72" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Merch finalisation</text>
+      <text x="760" y="92" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Merch team</text>
+      <text x="760" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">UNCHANGED</text>
+
+      <line x1="500" y1="135" x2="500" y2="190" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+      <line x1="280" y1="135" x2="460" y2="190" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="720" y1="135" x2="540" y2="190" stroke="#0A0A0A" stroke-width="1"/>
+
+      <!-- BAND 2 - BRIEF (now with doctrine check) -->
+      <rect x="400" y="195" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+      <text x="500" y="225" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Marketing brief</text>
+      <text x="500" y="245" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Brand &amp; marketing</text>
+      <text x="500" y="263" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">+ INSIGHT FROM</text>
+      <text x="500" y="278" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#1E6FFF">FEEDBACK LAYER</text>
+
+      <!-- Channel-brief drafting (NEW) -->
+      <rect x="660" y="195" width="200" height="100" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="760" y="225" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Creative concept</text>
+      <text x="760" y="245" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Creative head &amp; VD head</text>
+      <text x="760" y="263" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#1E6FFF">+ CHANNEL-BRIEF</text>
+      <text x="760" y="278" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#1E6FFF">DRAFTING SUPPORT</text>
+
+      <line x1="600" y1="245" x2="660" y2="245" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+      <line x1="760" y1="300" x2="760" y2="350" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+
+      <!-- BAND 3 - PRODUCTION (photography unchanged, post-prod gets doctrine check) -->
+      <rect x="660" y="355" width="200" height="90" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="760" y="385" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Photoshoot</text>
+      <text x="760" y="405" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">Production head + external</text>
+      <text x="760" y="423" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#0A7C53">UNCHANGED — CRAFT WORK</text>
+
+      <line x1="660" y1="400" x2="600" y2="400" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+
+      <rect x="400" y="355" width="200" height="90" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="500" y="385" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Post-production</text>
+      <text x="500" y="405" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">VD team</text>
+      <text x="500" y="423" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#0A7C53">UNCHANGED — HUMAN SIGN-OFF</text>
+
+      <line x1="400" y1="400" x2="340" y2="400" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+
+      <rect x="140" y="355" width="200" height="90" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+      <text x="240" y="385" text-anchor="middle" font-family="Inter Tight" font-size="14" font-weight="500" fill="#0A0A0A">Channel packaging</text>
+      <text x="240" y="405" text-anchor="middle" font-family="Inter Tight" font-size="12" fill="#5C6066">VD + content writing</text>
+      <text x="240" y="423" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#1E6FFF">+ DRIFT CHECK</text>
+
+      <line x1="240" y1="450" x2="240" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+
+      <!-- BAND 4 - DISTRIBUTION with routing layer -->
+      <rect x="140" y="515" width="180" height="80" fill="#0A0A0A"/>
+      <text x="230" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Newsletter</text>
+      <text x="230" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">CRM lead</text>
+      <text x="230" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ ROUTING LAYER</text>
+
+      <rect x="340" y="515" width="180" height="80" fill="#0A0A0A"/>
+      <text x="430" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">WhatsApp</text>
+      <text x="430" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">CRM lead</text>
+      <text x="430" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ ROUTING LAYER</text>
+
+      <rect x="540" y="515" width="180" height="80" fill="#0A0A0A"/>
+      <text x="630" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Web</text>
+      <text x="630" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Web lead</text>
+      <text x="630" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ STATE-AWARE ROUTING</text>
+
+      <rect x="740" y="515" width="180" height="80" fill="#0A0A0A"/>
+      <text x="830" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Paid ads</text>
+      <text x="830" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Ads lead</text>
+      <text x="830" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">+ COPY VARIATION</text>
+
+      <rect x="940" y="515" width="120" height="80" fill="#0A0A0A"/>
+      <text x="1000" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Social</text>
+      <text x="1000" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Brand team</text>
+      <text x="1000" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">UNCHANGED</text>
+
+      <line x1="240" y1="485" x2="430" y2="485" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="430" y1="485" x2="430" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+      <line x1="240" y1="485" x2="630" y2="485" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="630" y1="485" x2="630" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+      <line x1="240" y1="485" x2="830" y2="485" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="830" y1="485" x2="830" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+      <line x1="240" y1="485" x2="1000" y2="485" stroke="#0A0A0A" stroke-width="1"/>
+      <line x1="1000" y1="485" x2="1000" y2="510" stroke="#0A0A0A" stroke-width="1" marker-end="url(#ar2)"/>
+
+      <!-- INTEGRATED INTELLIGENCE LAYER (right column, replaces feedback in old map) -->
+      <rect x="940" y="195" width="120" height="240" fill="#E8F0FF" stroke="#1E6FFF" stroke-width="1.5"/>
+      <text x="1000" y="225" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#0A0A0A">Intelligence</text>
+      <text x="1000" y="240" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#0A0A0A">layer</text>
+      <line x1="960" y1="255" x2="1040" y2="255" stroke="#1E6FFF" stroke-width="1"/>
+      <text x="1000" y="280" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">FEEDBACK</text>
+      <text x="1000" y="292" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">CLASSIFIER</text>
+      <text x="1000" y="318" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">INTEGRATED</text>
+      <text x="1000" y="330" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">JOURNEY VIEW</text>
+      <text x="1000" y="356" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">DRIFT</text>
+      <text x="1000" y="368" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">DETECTION</text>
+      <text x="1000" y="394" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">ROUTING</text>
+      <text x="1000" y="406" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">LOGIC</text>
+
+      <!-- Customer care still feeds it -->
+      <rect x="940" y="515" width="120" height="80" fill="#0A0A0A"/>
+      <text x="1000" y="545" text-anchor="middle" font-family="Inter Tight" font-size="13" font-weight="500" fill="#FFFFFF">Feedback</text>
+      <text x="1000" y="563" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#8A8F96">Customer care</text>
+      <text x="1000" y="580" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#8A8F96">FAIRING · WHATSAPP</text>
+
+      <!-- Continuous feedback loop -->
+      <line x1="1000" y1="515" x2="1000" y2="435" stroke="#1E6FFF" stroke-width="1.5" marker-end="url(#ar2a)"/>
+
+      <!-- Intelligence feeds brief - SOLID NOW, not dashed -->
+      <path d="M 940 245 L 600 245" stroke="#1E6FFF" stroke-width="1.5" fill="none" marker-end="url(#ar2a)"/>
+      <text x="770" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1" fill="#1E6FFF">CONTINUOUS PATTERN FEED</text>
+
+      <!-- Intelligence feeds routing -->
+      <path d="M 940 415 L 320 555" stroke="#1E6FFF" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+
+      <!-- Outer frame -->
+      <rect x="120" y="20" width="940" height="660" fill="none" stroke="#0A0A0A" stroke-width="1"/>
+
+      <!-- Caption -->
+      <text x="120" y="700" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#5C6066">FIG · 02 — FUTURE-STATE PROCESS, INTELLIGENCE LAYER IN BLUE</text>
+
+      <!-- Legend strip below -->
+      <line x1="120" y1="720" x2="1060" y2="720" stroke="#E5E5E5" stroke-width="1"/>
+      <text x="120" y="745" font-family="JetBrains Mono" font-size="10" letter-spacing="1" fill="#5C6066">UNCHANGED IN GREEN · INTELLIGENCE IN BLUE · LOOP NOW CLOSED</text>
+    </svg>
+  </div>
+
+  <div class="body">
+    <p>Compare the two maps. The eight stages have not moved. The roles have not changed. Photography stays a craft act. Sign-off stays human. The yearly inspiration deck still gets written a year ahead and signed off by the creative director and co-founder. <strong>What is different is the column on the right.</strong></p>
+    <p>The intelligence layer sits beside the process, not inside it. It reads what the customer is doing across channels, themes the feedback that flows in, checks the drift between brief and output, and contributes pattern-level insight back to the brief at the next cycle. The loop, which was half-closed in the as-is map, <em>closes</em>.</p>
+    <p>Everything the intelligence layer does is intelligence work — classification, pattern detection, routing decisions, drift checking. It does not write copy unattended, it does not generate photographs, it does not replace creative judgement. <strong>The brand keeps being made by people. The system makes their work travel further.</strong></p>
+  </div>
+
+  <div class="principles">
+    <div class="principle">
+      <div class="pr-num">Principle 01</div>
+      <h4>Intervention preserves craft</h4>
+      <p>Photography, styling, art direction, creative concept, sign-off — all stay human. The system never authors what the customer sees as the brand's visual or strategic signature.</p>
+    </div>
+    <div class="principle">
+      <div class="pr-num">Principle 02</div>
+      <h4>Intervention removes drudgery</h4>
+      <p>Brief drift detection, feedback classification, journey stitching, channel-brief drafting, state-aware routing. These are mechanical jobs the team currently does by hand or does not do at all.</p>
+    </div>
+    <div class="principle">
+      <div class="pr-num">Principle 03</div>
+      <h4>Intervention closes the loop</h4>
+      <p>The feedback loop today is half-closed and manual. Closing it — so that customer behaviour informs the next brief in a structured way — is the single most strategic move available to this engagement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER SIX - DOCS ============ -->
+<section class="ch" id="six">
+  <div class="ch-head">
+    <div class="ch-num">Chapter 06</div>
+    <div>
+      <h1 class="ch-title">What we need <em>from the team</em>.</h1>
+      <p class="ch-kicker">A concrete document request. Partial is better than polished — we would rather see the working artefacts than an idealised version. Each item is marked with why we need it.</p>
+    </div>
+  </div>
+
+  <div class="docs">
+
+    <div class="docgroup">
+      <div class="docgroup-head">
+        <div class="docgroup-title">Group A<em>Upstream creative</em></div>
+        <ul class="doclist">
+          <li>
+            <span class="doc-name">Current year's annual inspiration deck</span>
+            <span class="doc-why">Anchors the doctrine</span>
+          </li>
+          <li>
+            <span class="doc-name">Prior year's annual inspiration deck</span>
+            <span class="doc-why">Voice across two years</span>
+          </li>
+          <li>
+            <span class="doc-name">Forward-season inspiration deck if shareable</span>
+            <span class="doc-why">Forward calibration</span>
+          </li>
+          <li>
+            <span class="doc-name">Current season lookbook</span>
+            <span class="doc-why">Product-to-narrative link</span>
+          </li>
+          <li>
+            <span class="doc-name">Brand guidelines or tonality document, if one exists</span>
+            <span class="doc-why">Doctrine input</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="docgroup">
+      <div class="docgroup-head">
+        <div class="docgroup-title">Group B<em>Briefs in flight</em></div>
+        <ul class="doclist">
+          <li>
+            <span class="doc-name">A recent marketing brief for a launched campaign</span>
+            <span class="doc-why">Brief structure as written</span>
+          </li>
+          <li>
+            <span class="doc-name">The creative concept deck developed from it</span>
+            <span class="doc-why">Brief-to-concept handoff</span>
+          </li>
+          <li>
+            <span class="doc-name">One newsletter brief (the kind that drifts)</span>
+            <span class="doc-why">Drift case study</span>
+          </li>
+          <li>
+            <span class="doc-name">One WhatsApp campaign brief</span>
+            <span class="doc-why">Per-channel briefing pattern</span>
+          </li>
+          <li>
+            <span class="doc-name">One ad creative brief (Meta or Pinterest)</span>
+            <span class="doc-why">Variation language</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="docgroup">
+      <div class="docgroup-head">
+        <div class="docgroup-title">Group C<em>Working artefacts</em></div>
+        <ul class="doclist">
+          <li>
+            <span class="doc-name">Monthly newsletter calendar Excel</span>
+            <span class="doc-why">First-interpretation layer</span>
+          </li>
+          <li>
+            <span class="doc-name">Channel-wise reporting templates currently in use</span>
+            <span class="doc-why">Siloed view today</span>
+          </li>
+          <li>
+            <span class="doc-name">Recent sample of the feedback Google Sheet</span>
+            <span class="doc-why">Classifier training input</span>
+          </li>
+          <li>
+            <span class="doc-name">Activation calendar for the next campaign</span>
+            <span class="doc-why">Timing model</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="docgroup">
+      <div class="docgroup-head">
+        <div class="docgroup-title">Group D<em>Site &amp; tech</em></div>
+        <ul class="doclist">
+          <li>
+            <span class="doc-name">Current PDP wireframe or design file</span>
+            <span class="doc-why">Routing target</span>
+          </li>
+          <li>
+            <span class="doc-name">Current homepage wireframe or design file</span>
+            <span class="doc-why">Brand-anchor review</span>
+          </li>
+          <li>
+            <span class="doc-name">List of third-party tools integrated</span>
+            <span class="doc-why">Integration surface map</span>
+          </li>
+          <li>
+            <span class="doc-name">Latest site performance reports if available</span>
+            <span class="doc-why">Performance baseline</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="docgroup">
+      <div class="docgroup-head">
+        <div class="docgroup-title">Group E<em>People we need in the next session</em></div>
+        <ul class="doclist">
+          <li>
+            <span class="doc-name">Creative director &amp; co-founder</span>
+            <span class="doc-why">Doctrine cannot be built without her voice</span>
+          </li>
+          <li>
+            <span class="doc-name">Customer care lead</span>
+            <span class="doc-why">Deferred from this session</span>
+          </li>
+          <li>
+            <span class="doc-name">CRM lead</span>
+            <span class="doc-why">NL and WhatsApp workflow owner</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</div>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <div class="wrap">
+    <div class="closing-eyebrow">The frame</div>
+    <h2>Preserve the <em>craft</em>.<br>Close the <em>loop</em>.<br>Move the <em>signal</em>, not the people.</h2>
+    <p>This is the as-is and a sketch of where we would intervene. The next document is the doctrine — and it should be co-authored with the creative director in the room.</p>
+  </div>
+</section>
+
+<footer>
+  <div>Brand &amp; Marketing readout — v1.0</div>
+  <div>Confidential</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }}), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.ch-head, .stage, .problem, .gap, .principle, .docgroup, .mapwrap, .futurewrap').forEach(el => { el.classList.add('reveal'); obs.observe(el); });
+</script>
+
+</body>
+</html>
